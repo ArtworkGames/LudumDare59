@@ -126,7 +126,6 @@ public class Avatar : MonoBehaviour
 		{
 			_isDead = true;
 			_animator.SetBool("Poison", true);
-			Game.ChannelToPlayer.Se
 			Game.ChannelToPlayer.SetFromPoint(null);
 		}
 		else
