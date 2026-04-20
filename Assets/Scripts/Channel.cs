@@ -10,6 +10,8 @@ public class Channel : MonoBehaviour
 	[Space]
 	[SerializeField] private SpriteRenderer _line;
 	[SerializeField] private GameObject _sourceSoul;
+	[Space]
+	[SerializeField] private float _widthDelta = 0f;
 
 	public bool IsEnubled => _isEnabled;
 	private bool _isEnabled = true;
@@ -69,7 +71,7 @@ public class Channel : MonoBehaviour
 			_line.enabled = _isEnabled;
 
 			float distance = Vector3.Distance(_fromPoint.position, _toPoint.position);
-			_line.size = new Vector2(distance, _line.size.y);
+			_line.size = new Vector2(Mathf.Max(0f, distance + _widthDelta), _line.size.y);
 
 			float angle = Mathf.Atan2(_toPoint.position.y - _fromPoint.position.y, _toPoint.position.x - _fromPoint.position.x);
 			transform.eulerAngles = new Vector3(0f, 0f, angle * Mathf.Rad2Deg);

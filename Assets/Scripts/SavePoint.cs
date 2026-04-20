@@ -3,6 +3,7 @@ using UnityEngine;
 public class SavePoint : MonoBehaviour
 {
 	[SerializeField] private GameObject _cap;
+	[SerializeField] private GameObject _popup;
 
 	public Vector2Int MapPos => _mapPos;
 	private Vector2Int _mapPos = Vector2Int.zero;
@@ -26,5 +27,15 @@ public class SavePoint : MonoBehaviour
 	{
 		_isOpened = false;
 		_cap.SetActive(true);
+	}
+
+	public void ShowPopup()
+	{
+		_popup.SetActive(true);
+	}
+
+	public void HidePopup()
+	{
+		_popup.SetActive(false);
 	}
 }

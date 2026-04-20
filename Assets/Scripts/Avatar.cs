@@ -8,6 +8,9 @@ public class Avatar : MonoBehaviour
 
 	[SerializeField] private Animator _animator;
 	[SerializeField] private Transform _channelPoint;
+	[Space]
+	[SerializeField] private SpriteRenderer[] _maskedSprites;
+	[SerializeField] private GameObject _mask;
 
 	public Vector2Int MapPos => _mapPos;
 	private Vector2Int _mapPos = Vector2Int.zero;
@@ -125,6 +128,7 @@ public class Avatar : MonoBehaviour
 		if (Game.Map.IsPoison(_mapPos))
 		{
 			_isDead = true;
+			EnableMask();
 			_animator.SetBool("Poison", true);
 			Game.ChannelToPlayer.SetFromPoint(null);
 		}
@@ -137,12 +141,14 @@ public class Avatar : MonoBehaviour
 
 	private void OnRaiseAnimationComplete()
 	{
+		DisableMask();
 		canMove = true;
 		OnRaiseComplete?.Invoke();
 	}
 
 	private void OnDeathAnimationComplete()
 	{
+		DisableMask();
 		Game.SetAvatar(null);
 	}
 
@@ -156,5 +162,23 @@ public class Avatar : MonoBehaviour
 		_animator.SetBool("Die", true);
 
 		Game.ChannelToPlayer.SetFromPoint(null);
+	}
+
+	private void EnableMask()
+	{
+		_mask.SetActive(true);
+		for (int i = 0; i < _maskedSprites.Length; i++)
+		{
+			_maskedSprites[i].maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+		}
+	}
+
+	private void DisableMask()
+	{
+		for (int i = 0; i < _maskedSprites.Length; i++)
+		{
+			_maskedSprites[i].maskInteraction = SpriteMaskInteraction.None;
+		}
+		_mask.SetActive(false);
 	}
 }

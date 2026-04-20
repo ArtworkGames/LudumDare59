@@ -31,6 +31,7 @@ public class Game : MonoBehaviour
 	[SerializeField] private Channel _channelToPlayer;
 	[SerializeField] private Channel _channelToAvatar;
 	[SerializeField] private SoulSources _soulSources;
+	[SerializeField] private Tower _tower;
 	[Space]
 	[SerializeField] private GameObject _movePopup;
 	[SerializeField] private GameObject _controlPopup;
@@ -39,9 +40,7 @@ public class Game : MonoBehaviour
 	[SerializeField] private GameObject _controlKey;
 	[SerializeField] private GameObject _spaceKey;
 	[Space]
-	[SerializeField] private int _soulsRequired = 200;
-	[SerializeField] private Transform _progressFill;
-	[SerializeField] private float _progressFillScale;
+	[SerializeField] private int _soulsRequired = 100;
 
 	private Avatar _avatar;
 
@@ -150,7 +149,7 @@ public class Game : MonoBehaviour
 	{
 		float progress = (float)_soulsCount / (float)_soulsRequired;
 		progress = Mathf.Clamp01(progress);
-
-		_progressFill.localScale = new Vector3(_progressFill.localScale.x, _progressFillScale * progress, _progressFill.localScale.z);
+		//Debug.Log($"[Game] SoulsCount = {_soulsCount}, SoulsRequired = {_soulsRequired}, progress = {progress}");
+		_tower.SetProgress(progress);
 	} 
 }

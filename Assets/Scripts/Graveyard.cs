@@ -44,7 +44,7 @@ public class Graveyard : MonoBehaviour
 			Grave grave = null;
 			for (int i = 0; i < _graves.Count; i++)
 			{
-				float graveDistance = Vector3.Distance(Game.Player.transform.position, _graves[i].transform.position);
+				float graveDistance = Vector2.Distance(Game.Player.MapPos, _graves[i].TargetPos);
 				if (grave == null || graveDistance < distance)
 				{
 					distance = graveDistance;
@@ -93,7 +93,7 @@ public class Graveyard : MonoBehaviour
 	{
 		if (canRaiseEnemies)
 		{
-			if (Time.time - enemyTime > 5f)
+			if (Time.time - enemyTime >= 10f)
 			{
 				enemyTime = Time.time;
 

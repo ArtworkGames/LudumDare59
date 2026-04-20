@@ -6,6 +6,10 @@ public class Player : MonoBehaviour
 {
 	[SerializeField] private Animator _animator;
 	[SerializeField] private Transform _channelPoint;
+	[Space]
+	[SerializeField] private GameObject _handElectricity;
+	[SerializeField] private Transform _handChannelPoint;
+	[SerializeField] private Channel _raiseChannel;
 
 	public Vector2Int MapPos => _mapPos;
 	private Vector2Int _mapPos = Vector2Int.zero;
@@ -21,6 +25,7 @@ public class Player : MonoBehaviour
 	private void Start()
 	{
 		_mapPos = new Vector2Int(Mathf.RoundToInt(transform.position.x), Mathf.RoundToInt(transform.position.y));
+		_handElectricity.SetActive(false);
 	}
 
 	private void OnDestroy()
@@ -46,6 +51,10 @@ public class Player : MonoBehaviour
 			Game.Graveyard.KillAllEnemies();
 			if (Game.Avatar != null)
 			{
+				_handElectricity.SetActive(false);
+				_raiseChannel.SetFromPoint(null);
+				_raiseChannel.SetToPoint(null);
+
 				canMove = true;
 				Game.Avatar.OnRaiseComplete -= OnAvatarRevivalComplete;
 				Game.Avatar.Die();
@@ -203,12 +212,20 @@ public class Player : MonoBehaviour
 				transform.localScale = new Vector3(1f, 1f, 1f);
 			}
 
+			_handElectricity.SetActive(true);
+			_raiseChannel.SetFromPoint(_handChannelPoint);
+			_raiseChannel.SetToPoint(grave.transform);
+
 			Game.Avatar.OnRaiseComplete += OnAvatarRevivalComplete;
 		}
 	}
 
 	private void OnAvatarRevivalComplete()
 	{
+		_handElectricity.SetActive(false);
+		_raiseChannel.SetFromPoint(null);
+		_raiseChannel.SetToPoint(null);
+
 		Game.Avatar.OnRaiseComplete -= OnAvatarRevivalComplete;
 		Game.ChannelToPlayer.SetFromPoint(Game.Avatar.ChannelPoint);
 		canMove = true;

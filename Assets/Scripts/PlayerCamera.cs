@@ -17,11 +17,13 @@ public class PlayerCamera : MonoBehaviour
 	private Tween rectTween;
 	private Tween lineTween;
 
+	private float lineSidePos = 1920f;
+
 	private void Start()
 	{
 		_camera.rect = new Rect(0f, 0f, 1f, 1f);
 		_separationLine.gameObject.SetActive(false);
-		_separationLine.anchoredPosition = new Vector2(960f, _separationLine.anchoredPosition.y);
+		_separationLine.anchoredPosition = new Vector2(lineSidePos, _separationLine.anchoredPosition.y);
 	}
 
 	private void OnDestroy()
@@ -40,7 +42,7 @@ public class PlayerCamera : MonoBehaviour
 	{
 		if (_mode == Mode.Full)
 		{
-			ChangeRect(new Rect(0f, 0f, 1f, 1f), 960f);
+			ChangeRect(new Rect(0f, 0f, 1f, 1f), lineSidePos);
 
 			Game.AvatarCamera.SetMode(AvatarCamera.Mode.Off);
 		}

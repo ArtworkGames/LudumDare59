@@ -32,6 +32,36 @@ public class SavePoints : MonoBehaviour
 				}
 				break;
 			}
+			if (_points[i] != lastPoint)
+			{
+				_points[i].HidePopup();
+			}
+		}
+
+		CheckPopup();
+	}
+
+	private void CheckPopup()
+	{
+		SavePoint lastPoint = null;
+		for (int i = 0; i < _points.Count; i++)
+		{
+			if (_points[i].IsOpened)
+			{
+				lastPoint = _points[i];
+			}
+		}
+
+		if (lastPoint != null)
+		{
+			lastPoint.ShowPopup();
+		}
+		for (int i = 0; i < _points.Count; i++)
+		{
+			if (_points[i] != lastPoint)
+			{
+				_points[i].HidePopup();
+			}
 		}
 	}
 }
