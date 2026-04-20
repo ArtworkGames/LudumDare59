@@ -222,6 +222,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 307728132434779091}
+  - component: {fileID: 3903925983286413841}
   m_Layer: 0
   m_Name: Pivot
   m_TagString: Untagged
@@ -248,6 +249,19 @@ Transform:
   - {fileID: 6999094005031619257}
   m_Father: {fileID: 1707885016147999983}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &3903925983286413841
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3481060778458921394}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 100
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1 &4093321470866110817
 GameObject:
   m_ObjectHideFlags: 0
@@ -259,7 +273,6 @@ GameObject:
   - component: {fileID: 1707885016147999983}
   - component: {fileID: 5981543571514335775}
   - component: {fileID: 5087328754639130484}
-  - component: {fileID: 2980759151789268674}
   m_Layer: 0
   m_Name: Avatar
   m_TagString: Untagged
@@ -325,19 +338,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!210 &2980759151789268674
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4093321470866110817}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 100
-  m_SortAtRoot: 0
-  m_Sort3DAs2D: 0
 --- !u!1 &5408627821720691104
 GameObject:
   m_ObjectHideFlags: 0

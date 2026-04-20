@@ -35,6 +35,8 @@ public class Player : MonoBehaviour
 
 	private void Update()
 	{
+		if (!Game.IsStarted) return;
+
 		bool currIsControlAvatar = true;
 		if (Keyboard.current.leftCtrlKey.isPressed || Keyboard.current.rightCtrlKey.isPressed)
 		{
@@ -46,8 +48,9 @@ public class Player : MonoBehaviour
 		{
 			canPressSpace = true;
 		}
-		if (canPressSpace && Keyboard.current.spaceKey.isPressed)
+		if (canPressSpace && Keyboard.current.spaceKey.wasPressedThisFrame)
 		{
+			Game.Splash();
 			Game.Graveyard.KillAllEnemies();
 			if (Game.Avatar != null)
 			{
