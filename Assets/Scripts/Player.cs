@@ -200,7 +200,7 @@ public class Player : MonoBehaviour
 
 	private void CheckActions()
 	{
-		Grave grave = Game.Graveyard.CheckRevival();
+		Grave grave = Game.Graveyard.CheckRaise();
 		if (grave != null)
 		{
 			canMove = false;

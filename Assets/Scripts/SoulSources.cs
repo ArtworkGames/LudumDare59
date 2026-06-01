@@ -1,13 +1,19 @@
+using DG.Tweening;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 public class SoulSources : MonoBehaviour
 {
+	[SerializeField] private AudioSource _soulsAudioSource;
+
 	private List<SoulSource> _soulSources;
 
 	private SoulSource currentSoulSource;
 	private float soulTime;
+
+	private Tween volumeTween;
+	private bool isSoundPlaying;
 
 	private void Awake()
 	{
@@ -24,6 +30,7 @@ public class SoulSources : MonoBehaviour
 				Game.ChannelToAvatar.SetFromPoint(currentSoulSource.ChannelPoint);
 				Game.ChannelToAvatar.SetToPoint(Game.Avatar.ChannelPoint);
 				Game.ChannelToAvatar.SetEnabled(true);
+				PlaySound();
 				break;
 			}
 		}
@@ -49,6 +56,11 @@ public class SoulSources : MonoBehaviour
 				Game.ChannelToAvatar.SetToPoint(null);
 			}
 		}
+
+		if (Game.ChannelToTower.SoulsCount == 0 && Game.ChannelToPlayer.SoulsCount == 0 && Game.ChannelToAvatar.SoulsCount == 0)
+		{
+			StopSound();
+		}
 	}
 
 	public void CutConnection()
@@ -60,5 +72,27 @@ public class SoulSources : MonoBehaviour
 			Game.ChannelToAvatar.SetFromPoint(null);
 			Game.ChannelToAvatar.SetToPoint(null);
 		}
+	}
+
+	private void PlaySound()
+	{
+		//if (isSoundPlaying) return;
+		isSoundPlaying = true;
+
+		volumeTween?.Kill();
+		_soulsAudioSource.volume = 1f;
+		_soulsAudioSource.Play();
+	}
+
+	private void StopSound()
+	{
+		if (!isSoundPlaying) return;
+		isSoundPlaying = false;
+		_soulsAudioSource.DOFade(0f, 0.5f)
+			.SetEase(Ease.OutCubic)
+			.OnComplete(() =>
+			{
+				_soulsAudioSource.Stop();
+			});
 	}
 }

@@ -7,6 +7,8 @@ public class Graveyard : MonoBehaviour
 {
 	[SerializeField] private GameObject _sourceAvatar;
 	[SerializeField] private GameObject _sourceEnemy;
+	[Space]
+	[SerializeField] private AudioSource _soulsAudioSource;
 
 	public int EnemiesCount => _enemies.Count;
 
@@ -61,7 +63,7 @@ public class Graveyard : MonoBehaviour
 		ActivateGrave();
 	}
 
-	public Grave CheckRevival()
+	public Grave CheckRaise()
 	{
 		for (int i = 0; i < _graves.Count; i++)
 		{
@@ -70,6 +72,8 @@ public class Graveyard : MonoBehaviour
 				_graves[i].Deactivate();
 				CreateAvatar(_graves[i]);
 
+				_soulsAudioSource.Play();
+					
 				canRaiseEnemies = true;
 				enemyTime = Time.time;
 

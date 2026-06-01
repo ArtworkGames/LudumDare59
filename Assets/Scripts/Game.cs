@@ -48,6 +48,7 @@ public class Game : MonoBehaviour
 	[SerializeField] private GameObject _spaceKey;
 	[Space]
 	[SerializeField] private CanvasGroup _splash;
+	[SerializeField] private AudioSource _splashAudioSource;
 
 	private Avatar _avatar;
 
@@ -201,6 +202,8 @@ public class Game : MonoBehaviour
 
 	private void _Splash()
 	{
+		_splashAudioSource.Play();
+
 		_splash.gameObject.SetActive(true);
 		_splash.alpha = 1f;
 
